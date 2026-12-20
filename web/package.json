@@ -1,7 +1,13 @@
 {
-	"name": "web",
+	"name": "sudsy-web",
 	"private": true,
-	"version": "0.0.0",
+	"version": "1.0.0",
+	"description": "Sudsy — multi-platform laundry reservation and real-time slot-locking web client",
+	"homepage": "https://github.com/zydric/sudsy",
+	"repository": {
+		"type": "git",
+		"url": "git@github.com:zydric/sudsy.git"
+	},
 	"type": "module",
 	"scripts": {
 		"dev": "vite",

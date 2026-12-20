@@ -17,7 +17,7 @@ public class EmailService {
     @Value("${spring.mail.username:washq.noreply@gmail.com}")
     private String fromEmail;
 
-    @Value("${app.name:WashQ}")
+    @Value("${app.name:Sudsy}")
     private String appName;
 
     public EmailService(JavaMailSender mailSender) {
@@ -29,7 +29,7 @@ public class EmailService {
      */
     @Async
     public void sendWelcomeEmail(String toEmail, String firstName) {
-        String subject = "Welcome to WashQ! 🧺";
+        String subject = "Welcome to Sudsy";
         String body = buildWelcomeEmail(firstName);
         sendHtmlEmail(toEmail, subject, body);
     }
@@ -52,7 +52,7 @@ public class EmailService {
     @Async
     public void sendOrderReadyEmail(String toEmail, String firstName,
                                      String serviceName, Long bookingId) {
-        String subject = "Your Laundry is Ready for Pickup! ✅";
+        String subject = "Your Laundry is Ready for Pickup";
         String body = buildOrderReadyEmail(firstName, serviceName, bookingId);
         sendHtmlEmail(toEmail, subject, body);
     }
@@ -66,9 +66,9 @@ public class EmailService {
             helper.setSubject(subject);
             helper.setText(htmlBody, true);
             mailSender.send(message);
-            System.out.println("✉ Email sent to " + to + ": " + subject);
+            System.out.println("Email sent to " + to + ": " + subject);
         } catch (MessagingException | java.io.UnsupportedEncodingException e) {
-            System.err.println("❌ Failed to send email to " + to + ": " + e.getMessage());
+            System.err.println("Failed to send email to " + to + ": " + e.getMessage());
         }
     }
 
@@ -76,28 +76,28 @@ public class EmailService {
 
     private String buildWelcomeEmail(String firstName) {
         return """
-            <div style="font-family: 'Inter', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #F8FAFC; padding: 40px 20px;">
-                <div style="background: #1D4ED8; border-radius: 16px 16px 0 0; padding: 32px; text-align: center;">
-                    <h1 style="color: white; margin: 0; font-size: 28px; font-weight: 700;">WashQ</h1>
-                    <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0; font-size: 14px;">Laundry Booking System</p>
+            <div style="font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; background: #F6F9FC; padding: 40px 20px;">
+                <div style="background: #1677F2; border-radius: 20px 20px 0 0; padding: 32px; text-align: center;">
+                    <h1 style="color: white; margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em;">Sudsy</h1>
+                    <p style="color: rgba(255,255,255,0.88); margin: 6px 0 0; font-size: 14px;">Laundry Slot Reservation</p>
                 </div>
-                <div style="background: white; padding: 32px; border-radius: 0 0 16px 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.06);">
-                    <h2 style="color: #0F172A; margin: 0 0 16px; font-size: 22px;">Welcome, %s! 👋</h2>
-                    <p style="color: #334155; line-height: 1.6; margin: 0 0 16px;">
-                        Thank you for creating your WashQ account. You can now browse our laundry services,
-                        book a time slot, and track your orders — all from one place.
+                <div style="background: white; padding: 32px; border-radius: 0 0 20px 20px; box-shadow: 0 6px 24px rgba(13,13,15,0.06);">
+                    <h2 style="color: #0D0D0F; margin: 0 0 14px; font-size: 20px; font-weight: 600;">Welcome, %s</h2>
+                    <p style="color: #48484D; line-height: 1.6; margin: 0 0 16px; font-size: 15px;">
+                        Your Sudsy account is ready. Browse laundry services, reserve a 2-hour drop-off slot,
+                        and track your wash cycle in one place.
                     </p>
-                    <p style="color: #334155; line-height: 1.6; margin: 0 0 24px;">
-                        Ready to get started? Log in and book your first laundry slot today!
+                    <p style="color: #48484D; line-height: 1.6; margin: 0 0 24px; font-size: 15px;">
+                        Sign in whenever you are ready to book your first load.
                     </p>
                     <div style="text-align: center;">
-                        <a href="http://localhost:5173/login" style="display: inline-block; background: #1D4ED8; color: white; text-decoration: none; padding: 12px 32px; border-radius: 8px; font-weight: 600; font-size: 14px;">
+                        <a href="http://localhost:5173/login" style="display: inline-block; background: #1677F2; color: white; text-decoration: none; padding: 12px 28px; border-radius: 999px; font-weight: 600; font-size: 14px;">
                             Book Your First Slot
                         </a>
                     </div>
                 </div>
-                <p style="text-align: center; color: #94A3B8; font-size: 12px; margin-top: 24px;">
-                    © 2026 WashQ. Cebu City, Philippines.
+                <p style="text-align: center; color: #6B6B72; font-size: 12px; margin-top: 24px;">
+                    © 2026 Sudsy. Cebu City, Philippines.
                 </p>
             </div>
             """.formatted(firstName);
@@ -107,29 +107,29 @@ public class EmailService {
                                                   String slotDate, String slotTime,
                                                   String totalAmount) {
         return """
-            <div style="font-family: 'Inter', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #F8FAFC; padding: 40px 20px;">
-                <div style="background: #1D4ED8; border-radius: 16px 16px 0 0; padding: 32px; text-align: center;">
-                    <h1 style="color: white; margin: 0; font-size: 28px; font-weight: 700;">WashQ</h1>
+            <div style="font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; background: #F6F9FC; padding: 40px 20px;">
+                <div style="background: #1677F2; border-radius: 20px 20px 0 0; padding: 32px; text-align: center;">
+                    <h1 style="color: white; margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em;">Sudsy</h1>
                 </div>
-                <div style="background: white; padding: 32px; border-radius: 0 0 16px 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.06);">
-                    <h2 style="color: #0F172A; margin: 0 0 16px; font-size: 22px;">Booking Confirmed! ✅</h2>
-                    <p style="color: #334155; line-height: 1.6; margin: 0 0 16px;">
-                        Hi %s, your booking has been confirmed. Here are the details:
+                <div style="background: white; padding: 32px; border-radius: 0 0 20px 20px; box-shadow: 0 6px 24px rgba(13,13,15,0.06);">
+                    <h2 style="color: #0D0D0F; margin: 0 0 14px; font-size: 20px; font-weight: 600;">Booking Confirmed</h2>
+                    <p style="color: #48484D; line-height: 1.6; margin: 0 0 16px; font-size: 15px;">
+                        Hi %s, your drop-off slot is locked in. Here is your reservation summary:
                     </p>
-                    <div style="background: #F1F5F9; border-radius: 12px; padding: 20px; margin: 0 0 24px;">
+                    <div style="background: #F6F9FC; border-radius: 14px; padding: 20px; margin: 0 0 24px;">
                         <table style="width: 100%%; border-collapse: collapse;">
-                            <tr><td style="color: #94A3B8; font-size: 12px; padding: 4px 0;">SERVICE</td><td style="color: #0F172A; font-weight: 600; text-align: right; padding: 4px 0;">%s</td></tr>
-                            <tr><td style="color: #94A3B8; font-size: 12px; padding: 4px 0;">DATE</td><td style="color: #0F172A; font-weight: 600; text-align: right; padding: 4px 0;">%s</td></tr>
-                            <tr><td style="color: #94A3B8; font-size: 12px; padding: 4px 0;">TIME SLOT</td><td style="color: #0F172A; font-weight: 600; text-align: right; padding: 4px 0;">%s</td></tr>
-                            <tr><td style="color: #94A3B8; font-size: 12px; padding: 8px 0 4px; border-top: 1px solid #CBD5E1;">TOTAL</td><td style="color: #1D4ED8; font-weight: 700; font-size: 18px; text-align: right; padding: 8px 0 4px; border-top: 1px solid #CBD5E1;">₱%s</td></tr>
+                            <tr><td style="color: #6B6B72; font-size: 12px; padding: 5px 0;">SERVICE</td><td style="color: #0D0D0F; font-weight: 600; text-align: right; padding: 5px 0;">%s</td></tr>
+                            <tr><td style="color: #6B6B72; font-size: 12px; padding: 5px 0;">DATE</td><td style="color: #0D0D0F; font-weight: 600; text-align: right; padding: 5px 0;">%s</td></tr>
+                            <tr><td style="color: #6B6B72; font-size: 12px; padding: 5px 0;">TIME SLOT</td><td style="color: #0D0D0F; font-weight: 600; text-align: right; padding: 5px 0;">%s</td></tr>
+                            <tr><td style="color: #6B6B72; font-size: 12px; padding: 10px 0 4px; border-top: 1px solid #E2E8F0;">TOTAL</td><td style="color: #1677F2; font-weight: 700; font-size: 18px; text-align: right; padding: 10px 0 4px; border-top: 1px solid #E2E8F0;">₱%s</td></tr>
                         </table>
                     </div>
-                    <p style="color: #334155; line-height: 1.6; margin: 0;">
-                        You can track your order status from the dashboard. We'll notify you when it's ready for pickup!
+                    <p style="color: #48484D; line-height: 1.6; margin: 0; font-size: 15px;">
+                        Track your cycle status anytime from your Sudsy dashboard. We will email you as soon as it is ready for pickup.
                     </p>
                 </div>
-                <p style="text-align: center; color: #94A3B8; font-size: 12px; margin-top: 24px;">
-                    © 2026 WashQ. Cebu City, Philippines.
+                <p style="text-align: center; color: #6B6B72; font-size: 12px; margin-top: 24px;">
+                    © 2026 Sudsy. Cebu City, Philippines.
                 </p>
             </div>
             """.formatted(firstName, serviceName, slotDate, slotTime, totalAmount);
@@ -137,27 +137,27 @@ public class EmailService {
 
     private String buildOrderReadyEmail(String firstName, String serviceName, Long bookingId) {
         return """
-            <div style="font-family: 'Inter', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #F8FAFC; padding: 40px 20px;">
-                <div style="background: #16A34A; border-radius: 16px 16px 0 0; padding: 32px; text-align: center;">
-                    <h1 style="color: white; margin: 0; font-size: 28px; font-weight: 700;">WashQ</h1>
-                    <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0; font-size: 14px;">Order Ready!</p>
+            <div style="font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; background: #F6F9FC; padding: 40px 20px;">
+                <div style="background: #1677F2; border-radius: 20px 20px 0 0; padding: 32px; text-align: center;">
+                    <h1 style="color: white; margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em;">Sudsy</h1>
+                    <p style="color: rgba(255,255,255,0.88); margin: 6px 0 0; font-size: 14px;">Ready for Pickup</p>
                 </div>
-                <div style="background: white; padding: 32px; border-radius: 0 0 16px 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.06);">
-                    <h2 style="color: #0F172A; margin: 0 0 16px; font-size: 22px;">Your Laundry is Ready! 🎉</h2>
-                    <p style="color: #334155; line-height: 1.6; margin: 0 0 16px;">
-                        Hi %s, great news! Your <strong>%s</strong> order (Booking #%d) is ready for pickup.
+                <div style="background: white; padding: 32px; border-radius: 0 0 20px 20px; box-shadow: 0 6px 24px rgba(13,13,15,0.06);">
+                    <h2 style="color: #0D0D0F; margin: 0 0 14px; font-size: 20px; font-weight: 600;">Your Laundry is Ready</h2>
+                    <p style="color: #48484D; line-height: 1.6; margin: 0 0 16px; font-size: 15px;">
+                        Hi %s, your <strong>%s</strong> order (Booking #%d) is finished and ready for pickup.
                     </p>
-                    <p style="color: #334155; line-height: 1.6; margin: 0 0 24px;">
-                        Please visit our shop at your earliest convenience to collect your laundry.
+                    <p style="color: #48484D; line-height: 1.6; margin: 0 0 24px; font-size: 15px;">
+                        Stop by the shop whenever it is convenient to collect your laundry.
                     </p>
                     <div style="text-align: center;">
-                        <a href="http://localhost:5173/orders" style="display: inline-block; background: #16A34A; color: white; text-decoration: none; padding: 12px 32px; border-radius: 8px; font-weight: 600; font-size: 14px;">
+                        <a href="http://localhost:5173/orders" style="display: inline-block; background: #1677F2; color: white; text-decoration: none; padding: 12px 28px; border-radius: 999px; font-weight: 600; font-size: 14px;">
                             View Order Status
                         </a>
                     </div>
                 </div>
-                <p style="text-align: center; color: #94A3B8; font-size: 12px; margin-top: 24px;">
-                    © 2026 WashQ. Cebu City, Philippines.
+                <p style="text-align: center; color: #6B6B72; font-size: 12px; margin-top: 24px;">
+                    © 2026 Sudsy. Cebu City, Philippines.
                 </p>
             </div>
             """.formatted(firstName, serviceName, bookingId);

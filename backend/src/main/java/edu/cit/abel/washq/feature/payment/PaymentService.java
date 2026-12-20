@@ -159,7 +159,7 @@ public class PaymentService {
         Map<String, Object> attrs = new HashMap<>();
         attrs.put("line_items", List.of(lineItem));
         attrs.put("payment_method_types", List.of("gcash", "card", "grab_pay"));
-        attrs.put("description", "WashQ Booking #" + booking.getId());
+        attrs.put("description", "Sudsy Booking #" + booking.getId());
         attrs.put("success_url", "http://localhost:5173/orders?payment=success");
         attrs.put("cancel_url", "http://localhost:5173/orders?payment=cancelled");
 
